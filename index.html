@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1 到 N 累加計算器</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        input {
+            padding: 8px;
+            width: 100px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 8px 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>累加計算器</h2>
+    <p>請輸入一個數字 N，計算 1+2+...+N</p>
+    
+    <input type="number" id="numberN" placeholder="輸入 N" min="1">
+    <button onclick="calculateSum()">計算</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function calculateSum() {
+        // 取得輸入值
+        const n = parseInt(document.getElementById('numberN').value);
+        const resultDiv = document.getElementById('result');
+
+        // 檢查輸入是否合法
+        if (isNaN(n) || n < 1) {
+            resultDiv.innerHTML = "請輸入一個大於 0 的正整數";
+            resultDiv.style.color = "red";
+            return;
+        }
+
+        // 邏輯運算：使用公式 (1+n)*n/2 效率最高
+        // 或是使用迴圈： let sum = 0; for(let i=1; i<=n; i++) { sum += i; }
+        const sum = (1 + n) * n / 2;
+
+        // 顯示結果
+        resultDiv.style.color = "#333";
+        resultDiv.innerHTML = `從 1 加到 ${n} 的結果是： <br> <span style="font-size: 1.5rem; color: #007bff;">${sum}</span>`;
+    }
+</script>
+
+</body>
+</html>
